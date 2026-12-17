@@ -1,0 +1,85 @@
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+*/**/*un~
+*/**/*.test
+*un~
+.DS_Store
+*/**/.DS_Store
+
+#*
+.#*
+*#
+*~
+.project
+.settings
+
+# used by the Makefile
+/build/_workspace/
+/build/cache/
+/build/bin/
+/geth*.zip
+
+# used by the build/ci.go archive + upload tool
+/geth*.tar.gz
+/geth*.tar.gz.sig
+/geth*.tar.gz.asc
+/geth*.zip.sig
+/geth*.zip.asc
+
+# travis
+profile.tmp
+profile.cov
+
+# IdeaIDE
+.idea
+*.iml
+
+# VS Code
+.vscode
+
+cmd/geth/node/
+cmd/geth/__debug_bin
+cmd/bootnode/bootnode
+graphql/__debug_bin
+
+tests/spec-tests/
+
+# binaries
+cmd/abidump/abidump
+cmd/abigen/abigen
+cmd/blsync/blsync
+cmd/clef/clef
+cmd/devp2p/devp2p
+cmd/era/era
+cmd/ethkey/ethkey
+cmd/evm/evm
+cmd/geth/geth
+cmd/rlpdump/rlpdump
+cmd/workload/workload
+cmd/keeper/keeper
+/geth
+
+# ---------------------------------------------------------------------------
+# Windpay secrets - never commit these.
+# Rules start with / so they only match at the top of the repository and do
+# not hide source code such as accounts/keystore/.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+/keystore/
+/bls/
+/secrets/
+/data/
+/datadir/
+/nodekey
+/password.txt
+/blspassword.txt
+/*password*.txt
+
+# Local tooling
+node_modules/
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,41 @@
+# Windpay node image, packaged the way the running nodes expect.
+#
+# Matches /opt/windpay-geth-build/Dockerfile (the recipe that produced
+# windpay/node:testnet-rename1) rather than the upstream Dockerfile in this
+# repo. The differences that matter, confirmed with docker image inspect
+# against the working image:
+#
+#   ENTRYPOINT ["geth"]   - upstream wraps geth in tini + docker-entrypoint.sh,
+#                           which reads /windpay/config/config.toml. The compose
+#                           files pass geth flags directly, so that wrapper fails
+#                           with "cat: can't open '/windpay/config/config.toml'".
+#   no USER               - upstream runs as 1000:1000, but the node datadir
+#                           volumes are owned by 0:0, so geth cannot write them.
+#   no WORKDIR            - working image has WorkingDir "/".
+#
+# The builder stage keeps this repo's own Go version and BLST flags, which are
+# what successfully compiled this source.
+
+FROM golang:1.26-alpine AS builder
+
+RUN apk add --no-cache gcc musl-dev linux-headers git make bash build-base libc-dev cmake
+
+# Dependencies first so they cache independently of source changes.
+COPY go.mod /src/
+COPY go.sum /src/
+WORKDIR /src
+RUN go mod download
+
+COPY . /src
+
+# For blst
+ENV CGO_CFLAGS="-O -D__BLST_PORTABLE__"
+ENV CGO_CFLAGS_ALLOW="-O -D__BLST_PORTABLE__"
+
+RUN go run build/ci.go install -static ./cmd/geth
+
+FROM alpine:3.19
+RUN apk add --no-cache ca-certificates
+COPY --from=builder /src/build/bin/geth /usr/local/bin/geth
+EXPOSE 8545 8546 8547 30303 30303/udp
+ENTRYPOINT ["geth"]

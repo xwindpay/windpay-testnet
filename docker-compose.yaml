@@ -1,0 +1,57 @@
+version: '3.6'
+services:
+  init:
+    image: alpine
+    command:
+      - /bin/sh
+      - -c
+      - |
+        chown -R 1000:1000 /data
+
+        echo "done grany data directory permission"
+    volumes:
+      - data:/data
+
+  windpay:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - NETWORK=mainnet
+      - WINDPAY_WNS_GUARD_CONTRACT=0x3CF52445e511326549618642eDd58B94B3EC8A67
+      - WINDPAY_WNS_EMERGENCY=0x5EFCB37d6bEF5198395ED04bA7FF7f9b17Cf4716
+      - WINDPAY_PERMISSIONING_CONTRACT=0x3fC6ad12f9dE37135C8aD22859741C2F9A380A46
+    restart: unless-stopped
+    ports:
+      - 30303:30303
+      - 30311:30311
+      - 8545:8545
+      - 8546:8546
+      - 8575:8575
+      - 8576:8576
+    healthcheck:
+      test: |
+        [[ "$NETWORK" == "testnet" ]] && PORT=8575 || PORT=8545;
+        netstat -tunlp | grep $PORT > /dev/null; if [ 0 != $$? ]; then exit 1; else exit 0; fi;
+
+      interval: 5s
+      retries: 5
+      start_period: 10s
+      timeout: 3s
+    volumes:
+      - data:/data
+      - config:/windpay/config
+
+volumes:
+  config:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: '/tmp/windpay/config/mainnet'
+  data:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: '/tmp/windpay/data/mainnet'

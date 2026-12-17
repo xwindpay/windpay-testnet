@@ -1,0 +1,67 @@
+# Windpay node configuration (testnet, chain ID 5552040).
+#
+# Mounted into the container at /windpay/config/config.toml and passed to geth
+# as --config. docker-entrypoint.sh also reads DataDir out of the [Node] section
+# below to decide where to run `geth init`, so that key must stay in this file
+# and must stay quoted - the entrypoint extracts it with a plain grep, not a
+# TOML parser:
+#
+#     DATA_DIR=$(cat ${Windpay_CONFIG} | grep -A1 '\[Node\]' | grep -oP '"\K.*?(?=")')
+#
+# Keep DataDir as the FIRST quoted value under [Node] or that grep picks up the
+# wrong string and the node initialises in the wrong directory.
+#
+# Everything not set here is supplied as a command-line flag; see the "Running a
+# node" section of the README. Flags win over this file.
+
+[Node]
+DataDir = "/data"
+
+[Node.P2P]
+MaxPeers = 25
+
+# Discovery is OFF, and this is not a default worth changing blindly.
+#
+# Windpay runs no public bootstrap nodes and publishes no DNS discovery tree, so
+# there is nothing for discovery to find. Peers are configured explicitly below.
+# Leaving discovery on simply burns UDP traffic finding nothing.
+NoDiscovery = true
+
+# StaticNodes is the list this node dials and keeps dialling, and on a network
+# without discovery it is the ONLY way your node finds the chain.
+#
+# It is empty here because Windpay's peer addresses are not public: every node on
+# the network runs behind a firewall with its P2P port unpublished. A node
+# started with this file as-is will boot cleanly, report 0 peers, and never sync
+# - that is expected, not a bug.
+#
+# To actually join, ask the network operator for an enode and add it:
+#
+#     StaticNodes = [
+#       "enode://<64-hex node id>@<host>:30303",
+#     ]
+#
+# TrustedNodes additionally lets those peers connect even when MaxPeers is
+# reached. Listing the same enodes in both is the usual arrangement.
+#
+# Note the port: Windpay uses 30303. Upstream BNB Smart Chain uses 30311, and an
+# enode copied from BSC documentation will not reach this network.
+StaticNodes = []
+TrustedNodes = []
+
+# The price floor, in wei. The testnet enforces the same floor as mainnet:
+# 476190476191 (~476.19 gwei), so a plain 21000-gas transfer costs 0.01 WIND.
+#
+# Setting these BELOW the network floor is the dangerous direction: the node
+# then accepts transactions every other node rejects. They sit in the pool
+# forever, and a validator configured this way produces blocks its peers refuse.
+#
+# Section names are the ones geth itself emits - verify any addition with
+# `geth dumpconfig`. An unknown key is not ignored: geth exits with
+# "field X is not defined" and the node never starts.
+
+[Eth.TxPool]
+PriceLimit = 476190476191
+
+[Eth.Miner]
+GasPrice = 476190476191
