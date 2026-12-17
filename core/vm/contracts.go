@@ -420,22 +420,22 @@ var PrecompiledContractsP256Verify = PrecompiledContracts{
 }
 
 var (
-	PrecompiledAddressesPasteur        []common.Address
+	PrecompiledAddressesPasteur            []common.Address
 	PrecompiledAddressesOsakaForWindpay    []common.Address
 	PrecompiledAddressesPragueForWindpay   []common.Address
-	PrecompiledAddressesHaber          []common.Address
+	PrecompiledAddressesHaber              []common.Address
 	PrecompiledAddressesCancunForWindpay   []common.Address
-	PrecompiledAddressesFeynman        []common.Address
-	PrecompiledAddressesHertz          []common.Address
-	PrecompiledAddressesBerlin         []common.Address
-	PrecompiledAddressesPlato          []common.Address
-	PrecompiledAddressesLuban          []common.Address
-	PrecompiledAddressesPlanck         []common.Address
-	PrecompiledAddressesMoran          []common.Address
-	PrecompiledAddressesNano           []common.Address
+	PrecompiledAddressesFeynman            []common.Address
+	PrecompiledAddressesHertz              []common.Address
+	PrecompiledAddressesBerlin             []common.Address
+	PrecompiledAddressesPlato              []common.Address
+	PrecompiledAddressesLuban              []common.Address
+	PrecompiledAddressesPlanck             []common.Address
+	PrecompiledAddressesMoran              []common.Address
+	PrecompiledAddressesNano               []common.Address
 	PrecompiledAddressesIstanbulForWindpay []common.Address
-	PrecompiledAddressesByzantium      []common.Address
-	PrecompiledAddressesHomestead      []common.Address
+	PrecompiledAddressesByzantium          []common.Address
+	PrecompiledAddressesHomestead          []common.Address
 
 	// Standard (non-Windpay) address sets, matching upstream go-ethereum. Used for
 	// chains where Parlia is not configured (non-Windpay, !rules.IsInWindpay), e.g. the

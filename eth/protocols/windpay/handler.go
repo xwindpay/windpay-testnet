@@ -97,11 +97,11 @@ type Decoder interface {
 
 var windpay1 = map[uint64]msgHandler{
 	WindpayCapMsg: handleWindpayCap, // ignore capability message for backward compatibility
-	VotesMsg:  handleVotes,
+	VotesMsg:      handleVotes,
 }
 
 var windpay2 = map[uint64]msgHandler{
-	WindpayCapMsg:           handleWindpayCap, // ignore capability message for backward compatibility
+	WindpayCapMsg:       handleWindpayCap, // ignore capability message for backward compatibility
 	VotesMsg:            handleVotes,
 	GetBlocksByRangeMsg: handleGetBlocksByRange,
 	BlocksByRangeMsg:    handleBlocksByRange,

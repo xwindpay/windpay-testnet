@@ -146,7 +146,7 @@ func TestTemporaryBlockExpiry(t *testing.T) {
 	}{
 		{"well before expiry", expires - 1000, true},
 		{"one second before expiry", expires - 1, true},
-		{"exactly at expiry", expires, false},     // contract uses >=
+		{"exactly at expiry", expires, false}, // contract uses >=
 		{"after expiry", expires + 1000, false},
 	}
 

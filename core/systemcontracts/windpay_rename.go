@@ -42,6 +42,7 @@ import (
 // alone would leave the token still reporting "govBNB".
 //
 // Read from chain 5552040 before writing this:
+//
 //	slot 54 _name   = "BSC Governance Token"
 //	slot 55 _symbol = "govBNB"
 //

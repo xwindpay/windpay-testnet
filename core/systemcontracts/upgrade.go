@@ -143,12 +143,12 @@ func upgradeBuildInSystemContract(config *params.ChainConfig, blockNumber *big.I
 		applySystemContractUpgrade(windpayRenameUpgrade, blockNumber, statedb, logger)
 	}
 
-    // The Windpay burn lock: swap in the validator set whose fee split is fixed
-    // in code at 50 percent burned / 50 percent to the validator. Applied at
-    // block begin, before any transaction in this block runs.
-    if config.IsOnWindpayBurnLock(blockNumber) {
-        applySystemContractUpgrade(windpayBurnLockUpgrade, blockNumber, statedb, logger)
-    }
+	// The Windpay burn lock: swap in the validator set whose fee split is fixed
+	// in code at 50 percent burned / 50 percent to the validator. Applied at
+	// block begin, before any transaction in this block runs.
+	if config.IsOnWindpayBurnLock(blockNumber) {
+		applySystemContractUpgrade(windpayBurnLockUpgrade, blockNumber, statedb, logger)
+	}
 
 	// The ML-DSA Key Registry: install its code at block begin, so the first
 	// transaction of this block can already propose a key.

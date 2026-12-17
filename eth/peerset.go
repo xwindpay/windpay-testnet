@@ -24,9 +24,9 @@ import (
 	"time"
 
 	"github.com/ethereum/go-ethereum/common"
-	"github.com/ethereum/go-ethereum/eth/protocols/windpay"
 	"github.com/ethereum/go-ethereum/eth/protocols/eth"
 	"github.com/ethereum/go-ethereum/eth/protocols/snap"
+	"github.com/ethereum/go-ethereum/eth/protocols/windpay"
 	"github.com/ethereum/go-ethereum/log"
 	"github.com/ethereum/go-ethereum/metrics"
 	"github.com/ethereum/go-ethereum/p2p"
@@ -92,12 +92,12 @@ type peerSet struct {
 // newPeerSet creates a new peer set to track the active participants.
 func newPeerSet() *peerSet {
 	return &peerSet{
-		peers:    make(map[string]*ethPeer),
-		snapWait: make(map[string]chan *snap.Peer),
-		snapPend: make(map[string]*snap.Peer),
-		windpayWait:  make(map[string]chan *windpay.Peer),
-		windpayPend:  make(map[string]*windpay.Peer),
-		quitCh:   make(chan struct{}),
+		peers:       make(map[string]*ethPeer),
+		snapWait:    make(map[string]chan *snap.Peer),
+		snapPend:    make(map[string]*snap.Peer),
+		windpayWait: make(map[string]chan *windpay.Peer),
+		windpayPend: make(map[string]*windpay.Peer),
+		quitCh:      make(chan struct{}),
 	}
 }
 

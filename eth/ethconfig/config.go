@@ -116,9 +116,9 @@ type Config struct {
 
 	// This can be set to list of enrtree:// URLs which will be queried for
 	// nodes to connect to.
-	EthDiscoveryURLs  []string
-	SnapDiscoveryURLs []string
-	WindpayDiscoveryURLs  []string
+	EthDiscoveryURLs     []string
+	SnapDiscoveryURLs    []string
+	WindpayDiscoveryURLs []string
 
 	// State options.
 	NoPruning  bool // Whether to disable pruning and flush everything to disk

@@ -8,7 +8,7 @@ Windpay runs Parlia — stake-based proof of authority with BLS fast finality.
 
 > **This is the testnet build.** `BreatheBlockInterval` is shortened to 10
 > minutes so validator-set updates can be observed quickly. The mainnet client
-> is a separate repository (`windpay-node-mainnet`) with the production 1-day
+> is a separate repository (`windpay-mainnet`) with the production 1-day
 > interval and the block-817,034 Clique fork. The two are not interchangeable:
 > a node built from this repository will not follow mainnet.
 
@@ -25,7 +25,8 @@ Windpay runs Parlia — stake-based proof of authority with BLS fast finality.
 | WebSocket | wss://rpc.windpay.org/trpcws |
 | Explorer | https://texplorer.windpay.org |
 
-The system contracts live in a separate repository, windpay-contracts.
+The system-contract bytecode this client installs at its fork blocks is embedded
+in `core/systemcontracts/`.
 
 ## Consensus rules and fork schedule
 
@@ -86,6 +87,10 @@ Container build, from this directory:
 stage, then copies the binary into Alpine with `docker-entrypoint.sh` as its
 entrypoint, running as an unprivileged `windpay` user with the chain data on a
 volume at `/data` and 8545/8546/8547/30303 exposed.
+
+`Dockerfile.windpay` is a second recipe. It builds the same `geth` into the
+image layout Windpay's own nodes use: it runs as root, its entrypoint is `geth`
+itself (no entrypoint script), and every setting is passed as a flag.
 
 ## Running a node
 
@@ -150,9 +155,10 @@ export WINDPAY_PERMISSIONING_CONTRACT=0x3fC6ad12f9dE37135C8aD22859741C2F9A380A46
   --http --http.port 8545 --http.api eth,net,web3,parlia,txpool
 ```
 
-Tested on 2026-12-16: a node built from this repository, started from an
-empty data directory with the command above, re-ran every block from 0 to the
-head of the testnet (about 2,080,000 blocks) in under 2 hours. Its block hashes
+Tested on 2026-12-16: an image built from this repository with
+`docker build`, started from an empty data volume with the Docker command above
+(`--syncmode=full`) and one testnet peer, re-ran every block from 0 to the head
+of the testnet (about 2,080,000 blocks) in under 2 hours. Its block hashes
 matched the production nodes, including the ML-DSA fork block 1,986,500.
 
 `geth init` is only needed once. Re-running it on an initialised data directory
@@ -170,10 +176,10 @@ it to `config/config.toml`:
 ```toml
 [Node.P2P]
 StaticNodes = [
-  "enode://<64-hex node id>@<host>:30303",
+  "enode://<128-hex node id>@<host>:30303",
 ]
 TrustedNodes = [
-  "enode://<64-hex node id>@<host>:30303",
+  "enode://<128-hex node id>@<host>:30303",
 ]
 ```
 
@@ -203,10 +209,6 @@ curl -s -X POST https://rpc.windpay.org/trpc \
 
 A healthy node sits within a block or two of the public endpoint and advances
 every 3 seconds.
-
-Pass the JavaScript to `geth attach --exec` as a **single line with no `//`
-comments** — the argument is split on whitespace before geth sees it, and a
-multi-line script fails with `invalid command-line: too many arguments`.
 
 ### If it will not sync
 
@@ -289,4 +291,3 @@ go-ethereum via bnb-chain/bsc. See [COPYING](COPYING) and
 [COPYING.LESSER](COPYING.LESSER).
 
 Copyright notices in individual files belong to their original authors.
-"# windpay-testnet" 

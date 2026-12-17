@@ -27,7 +27,7 @@ func (c Config) MarshalTOML() (interface{}, error) {
 		HistoryMode             history.HistoryMode
 		EthDiscoveryURLs        []string
 		SnapDiscoveryURLs       []string
-		WindpayDiscoveryURLs        []string
+		WindpayDiscoveryURLs    []string
 		NoPruning               bool
 		NoPrefetch              bool
 		DirectBroadcast         bool
@@ -177,7 +177,7 @@ func (c *Config) UnmarshalTOML(unmarshal func(interface{}) error) error {
 		HistoryMode             *history.HistoryMode
 		EthDiscoveryURLs        []string
 		SnapDiscoveryURLs       []string
-		WindpayDiscoveryURLs        []string
+		WindpayDiscoveryURLs    []string
 		NoPruning               *bool
 		NoPrefetch              *bool
 		DirectBroadcast         *bool

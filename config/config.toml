@@ -38,7 +38,7 @@ NoDiscovery = true
 # To actually join, ask the network operator for an enode and add it:
 #
 #     StaticNodes = [
-#       "enode://<64-hex node id>@<host>:30303",
+#       "enode://<128-hex node id>@<host>:30303",
 #     ]
 #
 # TrustedNodes additionally lets those peers connect even when MaxPeers is

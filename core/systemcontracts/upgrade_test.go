@@ -41,7 +41,10 @@ func TestAllCodesHash(t *testing.T) {
 		}
 	}
 	allCodeHash := sha256.Sum256(allCodes)
-	require.Equal(t, allCodeHash[:], common.Hex2Bytes("833cc0fc87c46ad8a223e44ccfdc16a51a7e7383525136441bd0c730f06023df"))
+	// Windpay removed BNB Chain historical hardfork upgrades (see
+	// WINDPAY-CHANGES.md), so this fingerprint differs from upstream. It still
+	// guards against any accidental change to the remaining upgrade code.
+	require.Equal(t, allCodeHash[:], common.Hex2Bytes("6375d9a695e490d5b21d201ff5c3caac576beaf88d5a819db85fb59ffc18fd47"))
 }
 
 func TestUpgradeBuildInSystemContractNilInterface(t *testing.T) {

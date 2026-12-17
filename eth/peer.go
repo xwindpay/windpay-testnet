@@ -20,9 +20,9 @@ import (
 	"net"
 
 	"github.com/ethereum/go-ethereum/common"
-	"github.com/ethereum/go-ethereum/eth/protocols/windpay"
 	"github.com/ethereum/go-ethereum/eth/protocols/eth"
 	"github.com/ethereum/go-ethereum/eth/protocols/snap"
+	"github.com/ethereum/go-ethereum/eth/protocols/windpay"
 )
 
 // ethPeerInfo represents a short summary of the `eth` sub-protocol metadata known
@@ -41,8 +41,8 @@ type peerBlockRange struct {
 // ethPeer is a wrapper around eth.Peer to maintain a few extra metadata.
 type ethPeer struct {
 	*eth.Peer
-	snapExt *snapPeer // Satellite `snap` connection
-	windpayExt  *windpayPeer  // Satellite `windpay` connection
+	snapExt    *snapPeer    // Satellite `snap` connection
+	windpayExt *windpayPeer // Satellite `windpay` connection
 }
 
 // info gathers and returns some `eth` protocol metadata known about a peer.

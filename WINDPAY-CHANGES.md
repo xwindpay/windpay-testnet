@@ -15,7 +15,7 @@ set update can be observed directly. Only the trigger interval changes — the
 election logic, staking rules and slashing thresholds are untouched.
 
 **A mainnet build must restore `24 * 3600`.** Never run a mainnet node from
-this testnet source; use the windpay-node-mainnet repository.
+this testnet source; use the windpay-mainnet repository.
 
 ## 2. cmd/blsproof — new command
 
@@ -24,8 +24,9 @@ Produces a BLS proof-of-possession for a validator's vote address in the form
 
 ## 3. BSC/BNB renamed to Windpay/WIND
 
-The chain is Windpay, so the source says Windpay. 580 Windpay identifiers now
-exist where BSC/BNB names were.
+The chain is Windpay, so the source says Windpay. BSC/BNB identifiers were
+renamed to Windpay/WIND, except the ones listed under "What was deliberately NOT
+renamed" below.
 
 ### Files and directories renamed
 
@@ -37,7 +38,7 @@ exist where BSC/BNB names were.
 
 ### Deleted
 
-    tests/truffle/   the whole directory, including the three renamed files above
+    tests/truffle/   the whole directory
 
     CHANGELOG.md    BNB Chain's own release history, not this project's.
 
@@ -57,8 +58,10 @@ freezing a contract never takes it off the chain for its other users.
 
 Until `windpayBlocklistBlock` this was transaction-pool policy only. From that
 block it is a consensus rule: a block containing a transaction from a frozen
-sender is invalid. The pool and the state transition call the same function, with
-the block's own timestamp, so they cannot disagree.
+sender is invalid. The pool and the state transition call the same function.
+The state transition passes the block's own timestamp; the pool passes the
+timestamp of the current head block. Near the end of a temporary freeze the pool
+can therefore refuse a transaction for one block longer than a new block would.
 
 The node reads the contract's storage slots directly, not through an EVM call.
 The answer then depends only on the state root. The contract owner is always
@@ -149,9 +152,8 @@ An earlier version of this note claimed three names could not be renamed:
 
     consensus/parlia/abi.go:  PooledBNB, minSelfDelegationBNB, minDelegationBNBChange
 
-That was wrong, and they have since been renamed to the Wind spellings the
-deployed contracts actually expose. Parlia packs exactly fourteen methods
-through this ABI:
+That was wrong, and they have since been renamed to the Wind spellings. Parlia
+packs exactly fourteen methods through this ABI:
 
     addNodeIDs            getValidatorElectionInfo   maxElectedValidators
     deposit               getValidators              removeNodeIDs
@@ -160,24 +162,17 @@ through this ABI:
     getNodeIDs
     getTurnLength
 
-Those fourteen are matched by selector against the contracts on chain 5552040
-and must not change. None of the three names above is among them - they were
-unused declarations, and the file had drifted out of step with the contracts
-after the rename fork at block 271500 renamed them to getPooledWind,
-minSelfDelegationWind and minDelegationWindChange.
+Those fourteen must match the deployed system contracts and must not change.
+None of the three names above is among them.
 
 ### Upstream URLs
 
-226 references to `github.com/bnb-chain/...` are left intact. They point at real
+References to `github.com/bnb-chain/...` are left intact. They point at real
 upstream repositories and are required attribution under GPL-3.0.
-
-An earlier pass of this rename mangled them — `bsc-genesis-contract` became
-`windpay-genesis-contract`, a repository that does not exist. All 155 were
-restored. Protect whole URLs, not just the organisation name.
 
 ### Words that merely contain the letters "bsc"
 
-1853 occurrences, none of them BSC references:
+These are not BSC references:
 
     Subscribe, Subscription, unsubscribe   su-bscr-ibe
     subscoping                             su-bsc-oping
@@ -187,10 +182,6 @@ restored. Protect whole URLs, not just the organisation name.
     bsCount                                bs-Count
     BscScan                                a real external product
 
-An earlier pass collapsed `subscri` and `Subscri` to a single case, turning
-`Unsubscribe` into `UnSubscribe`. The build caught it; the tree was restored from
-git and the rename redone with case-separate protection.
-
 ### Files holding encoded data, not text
 
     core/genesis_alloc.go              encoded genesis allocation blobs
@@ -199,10 +190,7 @@ git and the rename redone with case-separate protection.
     graphql/.../*.min.js, *.min.css    minified third-party bundles
     signer/fourbyte/4byte.json         third-party signature database
 
-Editing these would corrupt them. `core/genesis_alloc.go` needed its two
-variable names changed so the code still compiled; only the identifiers were
-touched, and the encoded payload was verified byte-identical afterwards
-(md5 `57d1624f031b2bcaa3bb1ab6ea7cef7b` before and after).
+Editing these would corrupt them.
 
 ## Verification
 

@@ -30,9 +30,9 @@ import (
 var (
 	MainnetGenesisHash = common.HexToHash("0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3")
 
-	WindpayGenesisHash    = common.HexToHash("0x0d21840abff46b96c84b2ac9e10e4f5cdaeb5693cb665db62a2f3b02d2d57b5b")
-	ChapelGenesisHash = common.HexToHash("0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34")
-	RialtoGenesisHash = common.HexToHash("0xee835a629f9cf5510b48b6ba41d69e0ff7d6ef10f977166ef939db41f59f5501")
+	WindpayGenesisHash = common.HexToHash("0x0d21840abff46b96c84b2ac9e10e4f5cdaeb5693cb665db62a2f3b02d2d57b5b")
+	ChapelGenesisHash  = common.HexToHash("0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34")
+	RialtoGenesisHash  = common.HexToHash("0xee835a629f9cf5510b48b6ba41d69e0ff7d6ef10f977166ef939db41f59f5501")
 )
 
 func newUint64(val uint64) *uint64 { return &val }
@@ -669,7 +669,7 @@ var (
 // NetworkNames are user friendly names to use in the chain spec banner.
 var NetworkNames = map[string]string{
 	MainnetChainConfig.ChainID.String(): "mainnet",
-	WindpayChainConfig.ChainID.String():     "windpay",
+	WindpayChainConfig.ChainID.String(): "windpay",
 	ChapelChainConfig.ChainID.String():  "chapel",
 	RialtoChainConfig.ChainID.String():  "rialto",
 }
@@ -778,16 +778,16 @@ type ChainConfig struct {
 	// at this block.
 	WindpayRenameBlock *big.Int `json:"windpayRenameBlock,omitempty"`
 
-    // WindpayBurnLockBlock is the block at which WindpayValidatorSet is replaced
-    // with the build whose fee split is fixed in code: 50 percent of every
-    // transaction fee burned, 50 percent to the sealing validator, nothing to
-    // SystemReward. Governance can no longer change the split after this block.
-    //
-    // Storage layout is unchanged, so no balance, stake or validator entry moves.
-    //
-    // Consensus state: every node must carry the same value or the chain splits
-    // at this block.
-    WindpayBurnLockBlock *big.Int `json:"windpayBurnLockBlock,omitempty"`
+	// WindpayBurnLockBlock is the block at which WindpayValidatorSet is replaced
+	// with the build whose fee split is fixed in code: 50 percent of every
+	// transaction fee burned, 50 percent to the sealing validator, nothing to
+	// SystemReward. Governance can no longer change the split after this block.
+	//
+	// Storage layout is unchanged, so no balance, stake or validator entry moves.
+	//
+	// Consensus state: every node must carry the same value or the chain splits
+	// at this block.
+	WindpayBurnLockBlock *big.Int `json:"windpayBurnLockBlock,omitempty"`
 
 	// WindpayWNSGuardBlock is the first block at which the WNS guard applies:
 	// from here on, an account with no active WNS name may only send to the
@@ -1444,7 +1444,7 @@ func (c *ChainConfig) IsOnWindpayRename(num *big.Int) bool {
 // for that single block only, which is when the fee-split-locked validator set
 // code is written into state.
 func (c *ChainConfig) IsOnWindpayBurnLock(num *big.Int) bool {
-    return c.WindpayBurnLockBlock != nil && num != nil && c.WindpayBurnLockBlock.Cmp(num) == 0
+	return c.WindpayBurnLockBlock != nil && num != nil && c.WindpayBurnLockBlock.Cmp(num) == 0
 }
 
 // IsWindpayWNSGuard reports whether the WNS guard is in force at num. True
@@ -2287,7 +2287,7 @@ func (c *ChainConfig) Rules(num *big.Int, isMerge bool, timestamp uint64) Rules 
 		IsAmsterdam:      (isMerge || c.IsInWindpay()) && c.IsAmsterdam(num, timestamp),
 		IsUBT:            isUBT,
 		IsEIP4762:        isUBT,
-		IsInWindpay:          c.IsInWindpay(),
-		IsWindpayPQLock:      c.IsWindpayPQLock(num),
+		IsInWindpay:      c.IsInWindpay(),
+		IsWindpayPQLock:  c.IsWindpayPQLock(num),
 	}
 }

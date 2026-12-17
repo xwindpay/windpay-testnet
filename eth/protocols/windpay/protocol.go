@@ -30,7 +30,7 @@ var protocolLengths = map[uint]uint64{Windpay1: 2, Windpay2: 4}
 const maxMessageSize = 10 * 1024 * 1024
 
 const (
-	WindpayCapMsg           = 0x00 // windpay capability msg used upon handshake
+	WindpayCapMsg       = 0x00 // windpay capability msg used upon handshake
 	VotesMsg            = 0x01
 	GetBlocksByRangeMsg = 0x02 // it can request (StartBlockHeight-Count, StartBlockHeight] range blocks from remote peer
 	BlocksByRangeMsg    = 0x03 // the replied blocks from remote peer

@@ -161,12 +161,12 @@ var (
 	}
 	WindpayMainnetFlag = &cli.BoolFlag{
 		Name:     "mainnet",
-		Usage:    "Windpay mainnet",
+		Usage:    "BNB Smart Chain mainnet preset (chain ID 56), inherited from upstream. Not Windpay: Windpay nodes are initialised from config/genesis.json",
 		Category: flags.EthCategory,
 	}
 	ChapelFlag = &cli.BoolFlag{
 		Name:     "chapel",
-		Usage:    "Chapel network: pre-configured Proof-of-Stake-Authority Windpay test network",
+		Usage:    "BNB Smart Chain Chapel testnet preset (chain ID 97), inherited from upstream. Not Windpay: Windpay nodes are initialised from config/genesis.json",
 		Category: flags.EthCategory,
 	}
 	// Dev mode

@@ -1,14 +1,11 @@
 # Windpay node image, packaged the way the running nodes expect.
 #
-# Matches /opt/windpay-geth-build/Dockerfile (the recipe that produced
-# windpay/node:testnet-rename1) rather than the upstream Dockerfile in this
-# repo. The differences that matter, confirmed with docker image inspect
-# against the working image:
+# The image layout Windpay's own nodes use, as opposed to the upstream-style
+# Dockerfile in this repo. The differences:
 #
 #   ENTRYPOINT ["geth"]   - upstream wraps geth in tini + docker-entrypoint.sh,
-#                           which reads /windpay/config/config.toml. The compose
-#                           files pass geth flags directly, so that wrapper fails
-#                           with "cat: can't open '/windpay/config/config.toml'".
+#                           which reads /windpay/config/config.toml. Here every
+#                           setting is passed to geth as a flag instead.
 #   no USER               - upstream runs as 1000:1000, but the node datadir
 #                           volumes are owned by 0:0, so geth cannot write them.
 #   no WORKDIR            - working image has WorkingDir "/".

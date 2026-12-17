@@ -1,57 +1,43 @@
-version: '3.6'
+# Optional: run a Windpay testnet node with Docker Compose.
+#
+#   docker compose up -d --build
+#
+# Add a peer enode to config/config.toml first (see "Peering" in README.md),
+# or the node starts with 0 peers and stays at block 0.
+
 services:
-  init:
-    image: alpine
-    command:
-      - /bin/sh
-      - -c
-      - |
-        chown -R 1000:1000 /data
-
-        echo "done grany data directory permission"
-    volumes:
-      - data:/data
-
   windpay:
     build:
       context: .
       dockerfile: Dockerfile
+    restart: unless-stopped
     environment:
-      - NETWORK=mainnet
       - WINDPAY_WNS_GUARD_CONTRACT=0x3CF52445e511326549618642eDd58B94B3EC8A67
       - WINDPAY_WNS_EMERGENCY=0x5EFCB37d6bEF5198395ED04bA7FF7f9b17Cf4716
       - WINDPAY_PERMISSIONING_CONTRACT=0x3fC6ad12f9dE37135C8aD22859741C2F9A380A46
-    restart: unless-stopped
+    command:
+      - --networkid=5552040
+      - --syncmode=full
+      - --http
+      - --http.addr=0.0.0.0
+      - --http.port=8545
+      - --http.api=eth,net,web3,parlia,txpool
+      - --http.vhosts=*
     ports:
-      - 30303:30303
-      - 30311:30311
-      - 8545:8545
-      - 8546:8546
-      - 8575:8575
-      - 8576:8576
+      # RPC only on this machine. Do not publish it to the internet.
+      - "127.0.0.1:8545:8545"
+      # Peer-to-peer.
+      - "30303:30303"
+      - "30303:30303/udp"
     healthcheck:
-      test: |
-        [[ "$NETWORK" == "testnet" ]] && PORT=8575 || PORT=8545;
-        netstat -tunlp | grep $PORT > /dev/null; if [ 0 != $$? ]; then exit 1; else exit 0; fi;
-
-      interval: 5s
+      test: ["CMD", "geth", "attach", "--exec", "eth.blockNumber", "/data/geth.ipc"]
+      interval: 30s
+      timeout: 10s
       retries: 5
-      start_period: 10s
-      timeout: 3s
+      start_period: 60s
     volumes:
       - data:/data
-      - config:/windpay/config
+      - ./config:/windpay/config:ro
 
 volumes:
-  config:
-    driver: local
-    driver_opts:
-      type: 'none'
-      o: 'bind'
-      device: '/tmp/windpay/config/mainnet'
   data:
-    driver: local
-    driver_opts:
-      type: 'none'
-      o: 'bind'
-      device: '/tmp/windpay/data/mainnet'

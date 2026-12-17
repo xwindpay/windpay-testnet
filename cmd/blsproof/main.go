@@ -6,7 +6,7 @@
 // createValidator takes a `blsProof`, checked on-chain by the BLS precompile
 // at address 0x66 against:
 //
-//     msgHash = keccak256(operatorAddress ++ voteAddress ++ chainId)
+//	msgHash = keccak256(operatorAddress ++ voteAddress ++ chainId)
 //
 // Building that signature needs the BLS SECRET key, and geth's `bls` command
 // deliberately refuses to export one — "exporting your key in unencrypted
